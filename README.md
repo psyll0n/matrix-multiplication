@@ -2,8 +2,6 @@
 
 > An interactive matrix multiplication calculator for educational purposes
 
-**Visit [matrixmultiplication.xyz](http://matrixmultiplication.xyz).**
-
 ![Screenshot](./screenshot.gif)
 
 When I first learned about matrix multiplication in high school, it wasn't easy to memorize the method, and it didn't make sense. It felt like someone had invented a weird way of blending those numbers together. Why was it so natural and logical to multiply scalar numbers, but not so when it comes to matrices of numbers?
@@ -12,17 +10,29 @@ This question bothered me a few times until I studied math in the university. Th
 
 To this day, I'm not sure if this method has been discovered by others and taught in schools and universities. I haven't found anything similar on the web, at least. So I decided to build this matrix multiplication calculator to help visualize the waterfall method. I hope it will help clarify matrix multiplication for high school and college students, who like me, don't like to memorize arbitrary methods, but prefer self-evident mnemonics.
 
-## For Cycle.js Developers
+## Running with Docker
 
-This codebase may serve as a good learning resource on how to structure Cycle.js apps. It's a bit larger than TodoMVC, but not too large, so it can be read in a few minutes or hours. It utilizes:
+You can run the application locally using Docker and Docker Compose. This ensures a consistent environment and handles all dependencies automatically.
 
-- xstream
-- Cycle DOM
-- Cycle onionify
-- TypeScript
-- TypeStyle (for CSS)
-- Immutable.js (just a little bit, in one file)
+### Prerequisites
 
-The structure of the codebase is fractal. Directories with a capitalized name, like `App`, `Calculator`, `Matrix` are Cycle.js components. The top-level `index.ts` simply imports the App component and runs it as the top-level main function. Model-View-Intent is used in each component, but sometimes it grows large enough so that model is split into many files and grouped under a `model/` directory. Check `src/Calculator/model`, as an example.
+- [Docker](https://docs.docker.com/get-docker/) installed on your machine.
+- [Docker Compose](https://docs.docker.com/compose/install/) installed on your machine.
 
-For more questions about this repository, open an issue or discuss in the Gitter chat. Enjoy. :)
+### Installation and Setup
+
+1. **Build and start the container**:
+   ```bash
+   docker-compose up --build
+   ```
+
+2. **Access the application**:
+   Open your browser and navigate to:
+   [http://localhost:8080](http://localhost:8080)
+
+3. **Stop the application**:
+   To stop the container, press `Ctrl+C` in the terminal where it's running, or run:
+   ```bash
+   docker-compose down
+   ```
+

@@ -1717,18 +1717,6 @@ var MatrixValues = /** @class */ (function () {
         mv.values = makeValues(mv.numRows, mv.numCols, value);
         return mv;
     };
-    MatrixValues.prototype.transpose = function () {
-        var mv = new MatrixValues();
-        var numRows = mv.numRows = this.numCols;
-        var numCols = mv.numCols = this.numRows;
-        mv.values = makeValues(numRows, numCols);
-        for (var i = 0; i < numRows; i++) {
-            for (var j = 0; j < numCols; j++) {
-                mv.values = mv.values.setIn([i, j], this.get(j, i));
-            }
-        }
-        return mv;
-    };
     Object.defineProperty(MatrixValues.prototype, "numberRows", {
         get: function () {
             return this.numRows;
